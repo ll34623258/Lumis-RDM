@@ -1,0 +1,13 @@
+node_modules/
+build/*
+!build/icon.png
+!build/icon.ico
+dist/
+dist-electron/
+coverage/
+release/
+.trae-html-share-packages/
+.DS_Store
+*.log
+.env*
+!.env.example

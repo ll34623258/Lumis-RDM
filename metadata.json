@@ -1,0 +1,5 @@
+{
+  "name": "Lumis RDM",
+  "description": "舞台灯光 RDM (ANSI E1.20 / E1.33) 设备发现、通道编址与场前健康巡检控制台",
+  "requestFramePermissions": []
+}

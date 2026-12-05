@@ -1,0 +1,98 @@
+{
+  "name": "lumis-rdm",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "dev:app": "concurrently -k -n vite,electron \"vite --port=3000 --host=127.0.0.1\" \"wait-on tcp:127.0.0.1:3000 && npm run build:electron && cross-env LUMIS_DEV=1 electron .\"",
+    "build": "npm run lint && npm run build:web && npm run build:electron",
+    "build:web": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "icon": "electron scripts/render-icon.cjs",
+    "pack:dir": "npm run build && electron-builder --dir",
+    "pack:win": "npm run build && electron-builder --win nsis --x64",
+    "pack:mac": "npm run build && electron-builder --mac dmg zip",
+    "start": "electron .",
+    "preview": "vite preview",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('dist-electron',{recursive:true,force:true})\"",
+    "lint": "tsc --noEmit",
+    "test:artnet": "tsx --test tests/artnet.test.ts tests/rdm.test.ts"
+  },
+  "build": {
+    "appId": "com.lumis.rdm",
+    "productName": "Lumis RDM",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Lumis-RDM-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg"
+        },
+        {
+          "target": "zip"
+        }
+      ],
+      "artifactName": "Lumis-RDM-${version}-${arch}.${ext}",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Lumis RDM 需要访问本地网络，以发现和配置 Art-Net / RDM 设备。"
+      }
+    },
+    "dmg": {
+      "title": "Lumis RDM ${version}"
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "wait-on": "^9.5.1"
+  }
+}
