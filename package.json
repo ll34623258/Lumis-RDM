@@ -72,6 +72,19 @@
     },
     "dmg": {
       "title": "Lumis RDM ${version}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Lumis-RDM-${version}-${arch}.${ext}"
     }
   },
   "dependencies": {},
